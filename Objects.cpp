@@ -523,7 +523,6 @@ void __fastcall TEscena::CrearEscenario()
 
     AddObject(NuevaSenal( F, -12.0f, 180.0f));
     AddObject(NuevaSenal(-F,  12.0f,   0.0f));
-    AddObject(NuevaSenal(-12.0f, -F, -90.0f));
     AddObject(NuevaSenal( 12.0f,  F,  90.0f));
 
     float posFarolas[] = { 10.0f, 18.0f, 26.0f };
@@ -535,18 +534,20 @@ void __fastcall TEscena::CrearEscenario()
         AddObject(NuevaFarola(-p,  F)); AddObject(NuevaFarola(-p, -F));
     }
 
-    // 3. EDIFICIOS (Ambos de color Rojo) =====================================
+    // 3. EDIFICIOS =====================================================
     TPrimitiva *edificio1 = new TPrimitiva(EDIFICIO_ID, EDIFICIO_ID);
-    edificio1->tx = M; edificio1->tz = 12.0f;
-    edificio1->colores[0][0] = 0.90f; edificio1->colores[0][1] = 0.20f; edificio1->colores[0][2] = 0.20f; // Rojo
+    edificio1->tx = M;
+    edificio1->tz = M;
+    edificio1->ry = 0.0f;
+    edificio1->colores[0][0] = 0.90f; edificio1->colores[0][1] = 0.20f; edificio1->colores[0][2] = 0.20f;
     AddObject(edificio1);
-    AddObject(NuevaPapelera(M - 1.5f, 5.0f));
 
     TPrimitiva *edificio2 = new TPrimitiva(EDIFICIO_ID, EDIFICIO_ID);
-    edificio2->tx = -M; edificio2->tz = 12.0f;
-    edificio2->colores[0][0] = 0.90f; edificio2->colores[0][1] = 0.20f; edificio2->colores[0][2] = 0.20f; // Mismo Rojo
+    edificio2->tx = -M;
+    edificio2->tz = M;
+    edificio2->ry = 0.0f;
+    edificio2->colores[0][0] = 0.90f; edificio2->colores[0][1] = 0.20f; edificio2->colores[0][2] = 0.20f;
     AddObject(edificio2);
-    AddObject(NuevaPapelera(-M + 1.5f, 5.0f));
 
     // 4. PLAZA DE LA FUENTE ===================================================
     TPrimitiva *fuente = new TPrimitiva(FUENTE_ID, FUENTE_ID);
@@ -577,11 +578,6 @@ void __fastcall TEscena::CrearEscenario()
 
     AddObject(NuevaPapelera(-M - 6.5f, -9.0f));
     AddObject(NuevaPapelera(-M + 6.5f, -9.0f));
-
-    AddObject(NuevoArbol(-M - 12.0f, -M + 12.0f));
-    AddObject(NuevoArbol(-M + 12.0f, -M + 12.0f));
-    AddObject(NuevoArbol(-M - 12.0f, -M - 12.0f));
-    AddObject(NuevoArbol(-M + 12.0f, -M - 12.0f));
 
     // 6. COCHES ===============================================================
     TPrimitiva *car1 = new TPrimitiva(1, COCHE_ID);
