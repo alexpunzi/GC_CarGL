@@ -55,6 +55,7 @@ TPrimitiva::TPrimitiva(int DL, int t)
 
     sx = sy = sz = 1;
     rx = ry = rz = 0;
+    giro = 0;
 
     // Valores seguros por si algun .3ds no se encuentra (Load3DS devuelve NULL)
     modelo0 = modelo1 = NULL;
