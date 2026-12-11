@@ -74,7 +74,7 @@ TPrimitiva::TPrimitiva(int DL, int t)
 		case EDIFICIO_ID: {	// Edificio (Color base Rojo)
 		    tx = 15.0; ty = 0.0; tz = 15.0; rr = 0.0;
             colores[0][0] = 0.90f; colores[0][1] = 0.20f; colores[0][2] = 0.20f; colores[0][3] = 1.0f;
-            modelo0 = Load3DS("../../Modelos/edificio.3ds", &num_vertices0);
+            modelo0 = Load3DS("../../Modelos/Edificio.3ds", &num_vertices0);
             break;
 		}
 		case COCHE_ID: {	// Coche (Carrocería Roja + Ruedas Negras)
