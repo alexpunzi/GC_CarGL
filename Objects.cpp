@@ -298,6 +298,7 @@ TEscena::TEscena() {
     wireframe = 0;
     z_buffer = 1;
     culling = 0;
+    sentido_cw = 0;
 
     scale = 100.0;
     xy_aspect = 1;
@@ -419,6 +420,14 @@ void __fastcall TEscena::Render()
 
     glClearColor(0.0, 0.7, 0.9, 1.0);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    // Culling: activar/desactivar según el checkbox
+    if (culling) glEnable(GL_CULL_FACE);
+    else glDisable(GL_CULL_FACE);
+
+    // Sentido de las caras frontales: CW (horario) o CCW (antihorario)
+    if (sentido_cw) glFrontFace(GL_CW);
+    else glFrontFace(GL_CCW);
 
     viewMatrix      = glm::mat4(1.0f);
     rotateMatrix    = glm::make_mat4(view_rotate);
@@ -644,6 +653,7 @@ void __fastcall TGui::Init(int main_window) {
     new GLUI_Checkbox( obj_panel, "Modo Alambrico", &escena.wireframe, 1, controlCallback );
     glui->add_column_to_panel(obj_panel, true);
     new GLUI_Checkbox( obj_panel, "Culling", &escena.culling, 1, controlCallback );
+    new GLUI_Checkbox( obj_panel, "Caras CW", &escena.sentido_cw, 1, controlCallback );
     new GLUI_Checkbox( obj_panel, "Z Buffer", &escena.z_buffer, 1, controlCallback );
 
     new GLUI_StaticText( glui, "" );

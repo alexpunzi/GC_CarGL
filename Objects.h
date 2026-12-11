@@ -111,6 +111,7 @@ public: // Atributos de la clase
 		int   	seleccion;   	// Objeto seleccionado, 0=ninguno
         int		num_objects;    // N�mero de objetos (excepto coches)
         int     num_cars;       // N�mero de coches
+        int     sentido_cw;      // 0 = CCW (antihorario), 1 = CW (horario)
 
         TPrimitiva  *cars[10];
         TPrimitiva  *objects[100];
