@@ -710,8 +710,11 @@ void __fastcall TGui::Init(int main_window) {
 
     new GLUI_StaticText( glui, "" );
 
-    new GLUI_StaticText( glui, "  Autor:" );
-    new GLUI_StaticText( glui, "  2012-2022 (C) Juan Antonio Puchol  " );
+    new GLUI_StaticText( glui, "Autor:");
+    new GLUI_StaticText( glui, "    2026 Alex Punzano Gil");
+    new GLUI_StaticText( glui, "");
+    new GLUI_StaticText( glui, "Basado en CarGL de:");
+    new GLUI_StaticText( glui, "    2012-2022 (C) Juan Antonio Puchol" );
 
     new GLUI_StaticText( glui, "" );
 
