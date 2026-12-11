@@ -235,6 +235,10 @@ void __fastcall TPrimitiva::Render(int seleccion, bool reflejo)
 
                 for (int i = 0; i < 4; i++) {
                     glm::mat4 modelMatrix = glm::translate(baseMatrix, glm::vec3(rueda[i][0], rueda[i][1], rueda[i][2]));
+
+                    // Ruedas delanteras: girar según el volante (eje Y). Todas: rodar al avanzar (eje X)
+                    if (rueda[i][2] < 0)
+                        modelMatrix = glm::rotate(modelMatrix, glm::radians(giro), glm::vec3(0.0f, 1.0f, 0.0f));
                     modelMatrix = glm::rotate(modelMatrix, (float) glm::radians(rr), glm::vec3(1.0f, 0.0f, 0.0f));
 
                     if (rueda[i][0] < 0)
